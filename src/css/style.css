@@ -78,12 +78,14 @@ body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 8px 16px;
+    height: 40px;
+    padding: 0 16px;
     background: transparent;
     border: none;
     color: var(--color-text-dim);
     font-size: 16px;
     font-weight: 500;
+    line-height: 1;
     cursor: pointer;
     border-radius: var(--radius-md);
     transition: all 0.2s ease;
@@ -99,6 +101,18 @@ body {
 .nav-tab.active {
     background: var(--color-surface);
     color: var(--color-accent-cool);
+}
+
+.nav-tab-icon {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+}
+
+.nav-icon {
+    width: 1em;
+    height: 1em;
+    display: block;
 }
 
 /* 页面容器 */
@@ -128,20 +142,19 @@ body {
     padding: 40px 0;
 }
 
-.hero-title {
-    font-size: 64px;
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: 0;
-    margin-bottom: 16px;
-    color: var(--color-text);
-}
-
 .hero-subtitle {
     font-size: 20px;
     color: var(--color-text-dim);
-    margin-bottom: 40px;
+    margin-bottom: 16px;
     font-weight: 500;
+}
+
+.hero-description {
+    max-width: 580px;
+    margin-bottom: 40px;
+    color: var(--color-text-dim);
+    font-size: 16px;
+    line-height: 1.8;
 }
 
 .hero-stats {
@@ -354,8 +367,7 @@ body {
 .nav-tab:focus-visible,
 .cta-button:focus-visible,
 .action-button:focus-visible,
-.back-button:focus-visible,
-.link-button:focus-visible {
+.back-button:focus-visible {
     outline: 3px solid var(--color-accent-warm);
     outline-offset: 3px;
 }
@@ -848,58 +860,11 @@ body {
     color: var(--color-accent-cool);
 }
 
-/* 关于页 */
-.about-section {
-    padding: 80px 0;
-    min-height: calc(100vh - 64px);
-    max-width: 800px;
-}
-
-.about-content {
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    padding: 48px;
-}
-
-.about-content p {
-    font-size: 18px;
-    color: var(--color-text-dim);
-    margin-bottom: 24px;
-    line-height: 1.8;
-}
-
-.about-links {
-    margin-top: 48px;
-}
-
-.link-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 24px;
-    background: var(--color-accent-cool);
-    color: var(--color-bg);
-    text-decoration: none;
-    border-radius: var(--radius-md);
-    font-weight: 600;
-    transition: all 0.2s ease;
-}
-
-.link-button:hover {
-    background: var(--color-accent-warm);
-    transform: translateY(-2px);
-}
-
 @media (max-width: 968px) {
     .hero {
         grid-template-columns: 1fr;
         gap: 48px;
         min-height: auto;
-    }
-
-    .hero-title {
-        font-size: 48px;
     }
 
     .apps-grid {
@@ -918,7 +883,6 @@ body {
         font-size: 36px;
     }
 
-    .about-content,
     .detail-block {
         padding: 24px;
     }
@@ -960,8 +924,15 @@ body {
     }
 
     .nav-tab {
-        padding: 7px 9px;
+        height: 34px;
+        padding: 0 9px;
         font-size: 13px;
+    }
+
+    .nav-tab-icon {
+        width: 34px;
+        height: 34px;
+        padding: 0;
     }
 
     .page {
