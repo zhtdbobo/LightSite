@@ -25,6 +25,8 @@ python -m http.server 8000
 3. 网站会从 GitHub API 读取仓库、Topics、Stars、语言、更新时间及全部 Release 记录。
 4. 所有 asset 下载地址会自动拼接 `https://gh-proxy.com/` 进行加速。
 
+详情页会分别识别 Release 中的 Windows `.exe` 和 macOS `.dmg` 安装包。`latest.json`、`.sig` 和 `.app.tar.gz` 等自动更新文件不会显示为用户下载入口。
+
 应用仓库列表位于 `src/js/app.js` 顶部的 `apps` 数组。添加应用只需填写站内 ID、图标文字和 GitHub 仓库路径：
 
 ```javascript

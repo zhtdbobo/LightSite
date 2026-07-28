@@ -178,18 +178,43 @@ function getAcceleratedUrl(downloadUrl) {
     return `${DOWNLOAD_PROXY}${downloadUrl}`;
 }
 
-function selectPrimaryAsset(assets) {
-    const ignoredSuffixes = ['.sig', '.sha256', '.sha512', '.blockmap', '.yml'];
-    const preferredSuffixes = ['.exe', '.msi', '.dmg', '.appimage', '.deb', '.apk', '.zip', '.tar.gz'];
-    const installableAssets = assets.filter(asset => {
-        const name = asset.name.toLowerCase();
-        return !ignoredSuffixes.some(suffix => name.endsWith(suffix));
-    });
+function selectPlatformAsset(assets, platform) {
+    const platformSuffixes = {
+        windows: ['.exe'],
+        macos: ['.dmg']
+    };
+    const suffixes = platformSuffixes[platform] || [];
 
-    return installableAssets.find(asset => {
-        const name = asset.name.toLowerCase();
-        return preferredSuffixes.some(suffix => name.endsWith(suffix));
-    }) || installableAssets[0] || assets[0] || null;
+    return suffixes
+        .map(suffix => assets.find(asset => asset.name.toLowerCase().endsWith(suffix)))
+        .find(Boolean) || null;
+}
+
+function createPlatformDownload(platform, asset) {
+    const platformNames = {
+        windows: 'Windows',
+        macos: 'macOS'
+    };
+    const platformDescriptions = {
+        windows: '适用于 Windows 10/11',
+        macos: '适用于 Intel 与 Apple 芯片 Mac'
+    };
+    const name = platformNames[platform];
+
+    return `
+        <section class="platform-download">
+            <div class="platform-download-info">
+                <h2>${name}</h2>
+                <p>${platformDescriptions[platform]}</p>
+                <span class="platform-asset-name">${asset ? escapeHtml(asset.name) : '当前版本暂无安装包'}</span>
+            </div>
+            ${asset ? `
+                <a href="${escapeHtml(getAcceleratedUrl(asset.downloadUrl))}" class="action-button primary" target="_blank" rel="noopener noreferrer">
+                    下载
+                </a>
+            ` : '<button class="action-button primary" type="button" disabled>暂无安装包</button>'}
+        </section>
+    `;
 }
 
 function cleanReleaseBody(release) {
@@ -308,7 +333,8 @@ function createReleaseHistory(releases) {
 function renderAppDetail(selectedApp, githubInfo) {
     const release = githubInfo.release;
     const assets = release?.assets || [];
-    const primaryAsset = selectPrimaryAsset(assets);
+    const windowsAsset = selectPlatformAsset(assets, 'windows');
+    const macosAsset = selectPlatformAsset(assets, 'macos');
 
     return `
         <a class="back-button" href="apps.html">← 返回应用列表</a>
@@ -319,15 +345,12 @@ function renderAppDetail(selectedApp, githubInfo) {
                 <p>${escapeHtml(githubInfo.description)}</p>
             </div>
         </div>
+        <div class="platform-downloads">
+            ${createPlatformDownload('windows', windowsAsset)}
+            ${createPlatformDownload('macos', macosAsset)}
+        </div>
         <div class="detail-actions">
-            ${primaryAsset ? `
-                <a href="${escapeHtml(getAcceleratedUrl(primaryAsset.downloadUrl))}" class="action-button primary" target="_blank" rel="noopener noreferrer">
-                    下载 ${escapeHtml(primaryAsset.name)}
-                </a>
-            ` : '<button class="action-button primary" type="button" disabled>暂无 Release 下载</button>'}
-            <a href="${escapeHtml(githubInfo.repositoryUrl)}" target="_blank" rel="noopener noreferrer" class="action-button secondary">
-                查看 GitHub 仓库
-            </a>
+            <a href="${escapeHtml(githubInfo.repositoryUrl)}" target="_blank" rel="noopener noreferrer" class="action-button secondary">查看 GitHub 仓库</a>
         </div>
         <div class="detail-content">
             <section class="detail-block">
